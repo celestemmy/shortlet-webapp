@@ -42,7 +42,7 @@ jobs:
           npx playwright test \
             tests/customer/home.spec.ts \
             tests/customer/checkout.spec.ts \
-            --project=admin-login
+            --project=customer
           npx playwright test --project=admin \
             tests/admin/dashboard.spec.ts \
             tests/admin/properties.spec.ts \
