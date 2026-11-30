@@ -14,7 +14,7 @@ test('owner opens staff and invite modal', async ({ page }) => {
   await expect(page.getByLabel(/First name/i)).toBeVisible();
   await expect(page.getByLabel(/Last name/i)).toBeVisible();
   await expect(page.getByLabel(/^Email/i)).toBeVisible();
-  await expect(page.getByLabel(/^Role/i)).toBeVisible();
+ await expect(page.getByLabel('Role', { exact: true })).toBeVisible();
 
   await page.getByRole('button', { name: 'Cancel' }).click();
   await expect(page.getByText(/Invite staff/i)).toBeHidden({ timeout: 10_000 });
@@ -34,7 +34,7 @@ test('owner invites an E2E staff member', async ({ page }) => {
   await page.getByLabel(/First name/i).fill(firstName);
   await page.getByLabel(/Last name/i).fill(lastName);
   await page.getByLabel(/^Email/i).fill(inviteEmail);
-  await page.getByLabel(/^Role/i).selectOption({ label: 'Staff' });
+ await page.getByLabel('Role', { exact: true }).selectOption({ label: 'Staff' });
   await page.getByRole('button', { name: /Send invite/i }).click();
 
   await expect(page.getByText(/Invite staff/i)).toBeHidden({ timeout: 20_000 });
